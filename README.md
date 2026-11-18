@@ -27,6 +27,7 @@ The Vercel project must contain the applicable variables below. This list contai
 - Database: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and the Neon/Postgres variables provisioned by the Vercel Neon integration
 - Application security: `SESSION_SECRET`, `CRON_SECRET`, and `WEBHOOK_SECRET`
 - Authorize.Net: `AUTHORIZE_NET_ENV`, `AUTHORIZE_NET_API_LOGIN_ID`, `AUTHORIZE_NET_TRANSACTION_KEY`, and `AUTHORIZE_NET_PUBLIC_CLIENT_KEY`
+- Fraud Deflect: `FD_CLIENT_ID` (loaded on checkout, OTO1–OTO7, downsells, and thank-you)
 - Reporting and messaging, when enabled: Zen Dashboard, Resend, Twilio, and Cal.com variables used by the application
 
 ## Stored data
