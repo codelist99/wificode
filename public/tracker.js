@@ -3,6 +3,10 @@
   const enhanceThankYou = () => {
     document.querySelectorAll('.cta-member-access,.wc-account-section').forEach(element=>element.remove());
     document.querySelectorAll('body > aside a[href="/member-login"]').forEach(link=>link.closest('aside')?.remove());
+    document.querySelectorAll('a[href="/member-login"]').forEach(link=>{
+      const container=link.closest('section,aside');
+      if(container&&!container.classList.contains('wc-call-now')&&/access your|create your account/i.test(container.textContent||''))container.remove();
+    });
     const callout=document.querySelector('.wc-call-now');
     if(!callout||callout.dataset.compactThankYou==='true')return;
     callout.dataset.compactThankYou='true';
