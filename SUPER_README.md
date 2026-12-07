@@ -29,7 +29,7 @@ The parent workspace is:
 | Digital WiFi / Wifi Digital System | `digitalwifi` | `https://github.com/codelist99/digitalwifi` | Vercel project `digitalwifi` | `https://digitalwifi.dev` (`www` is canonical in current redirects) |
 | QLabs / MoneyLabs | `getqlabs` | `https://github.com/codelist99/getqlabs` | Vercel project `getqlabs` | `https://getqlabs.dev` (`www` is canonical in current redirects) |
 | CashTap AI | `cashtapai` | `https://github.com/codelist99/cashtapai` | Vercel project `cashtapai` | Verify the assigned CashTap domain in Vercel before work |
-| One Tap | `onetap-offer-clone` | `https://github.com/codelist99/1tap` | Render service `onetap-offer` | `https://get1tap.dev` |
+| MoneyLabs NMI | `moneylabs-nmi` | `https://github.com/codelist99/moneylabs2` | Render service `moneylabs2` | `https://get1tap.dev` |
 | BuildMyStore Shopify app | `wificode\storebuilder` | `https://github.com/codelist99/storebuilder` | Vercel project `storebuilder`; Shopify Partner app `Buildmystore` | `https://www.buildmystore.dev` |
 | Make Me Lean | `makelean` | `https://github.com/codelist99/makelander1` | Vercel project `makelean` | `https://makemelean.app` |
 | Emerald City Investors | `sellyourhome` | `https://github.com/codelist99/nexushomes` | Vercel project remains named `nexushomes` | `https://emeraldcityinvestors.com` |
@@ -237,17 +237,19 @@ Verify `lib/products.mjs` before changing any price. Temporary `$1` tests must a
 
 **Thank-you/onboarding:** current code replaces legacy details at runtime. It uses CashTap branding, phone `(206) 703-2153`, and a CashTap onboarding calendar under the `jon19` Cal.com account.
 
-### 4.5 One Tap
+### 4.5 MoneyLabs NMI (replaced/shelved One Tap)
 
-**Repository/folder:** `onetap-offer-clone`
+**Repository/folder:** `C:\Users\josh\OneDrive\Desktop-home Pc\moneylabs-nmi`
 
-**GitHub:** `https://github.com/codelist99/1tap`
+**GitHub:** `https://github.com/codelist99/moneylabs2`
 
-**Hosting:** Render, not Vercel. Render service name `onetap-offer`; `render.yaml` defines a Node web service in Ohio with auto-deploy on commit and `/api/health` health checking.
+**Hosting:** Render service ID `srv-dc91b1navr4c73cmddeg`, named `moneylabs2`, in Ohio with auto-deploy from the `moneylabs2` repository. Health check: `/`.
 
-**Domain:** `https://get1tap.dev`. The domain was purchased/managed through Vercel but points to the Render service. Do not accidentally create a second Vercel production deployment for this offer.
+**Domain:** `https://get1tap.dev`. Apex and `www` are verified on Render. The domain name is retained even though the One Tap offer is shelved.
 
-**Database:** Render Postgres. A previously noted free database expiration date was January 3, 2027; verify/upgrade the database plan immediately because expiration would stop checkout and reporting.
+**Database:** dedicated Neon resource `moneylabs2-data`, connected to Render with `DATABASE_URL`. The old Render Postgres `onetap-db` is disconnected and preserved only as an archive; its free plan expires January 3, 2027.
+
+**Current production flow:** the active site is now the exact MoneyLabs clone: `$47` front end, `/oto1` through `/oto7` with prices sourced from `lib/products.mjs`, then `/thankyou`. NMI Collect.js handles the first charge and creates the vault; subsequent accepted upgrades use one-click NMI vault charges. Any One Tap pricing or flow notes below this point are archived history and are not the current production configuration.
 
 **Gateway:** NMI production.
 
@@ -447,15 +449,15 @@ Rules:
 9. Test checkout config without charging.
 10. Inspect Vercel logs for 4xx/5xx/runtime errors.
 
-### One Tap on Render
+### MoneyLabs NMI on Render
 
-1. Work only in `onetap-offer-clone`.
-2. Push to `https://github.com/codelist99/1tap` main; Render auto-deploys.
-3. Confirm Render health is green at `/api/health`.
+1. Work only in `C:\Users\josh\OneDrive\Desktop-home Pc\moneylabs-nmi`.
+2. Push to `https://github.com/codelist99/moneylabs2` main; Render auto-deploys.
+3. Confirm Render health is green at `/`.
 4. Verify `get1tap.dev` serves the new commit.
-5. Check the Render Postgres plan/expiration.
+5. Confirm `DATABASE_URL` points to `moneylabs2-data`, never QLabs or the archived One Tap database.
 6. Verify NMI, database, and email flags are all true.
-7. Verify `/admin`, `/checkout/`, and `/thankyou/` assets.
+7. Verify `/admin`, `/checkout`, `/oto1` through `/oto7`, `/thankyou`, and `/member-login`.
 
 ## 10. Required environment ownership
 
