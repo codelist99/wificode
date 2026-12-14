@@ -151,18 +151,6 @@ function syncOfferPricing(pathname,html){
 }
 
 async function api(req,res,url){
-  if(req.method==='POST'&&url.pathname==='/api/internal/reset-reporting'){
-    const expected=`Bearer ${process.env.RESET_STATS_TOKEN||''}`;
-    if(!process.env.RESET_STATS_TOKEN||!secureEqual(req.headers.authorization||'',expected))return json(res,401,{error:'Unauthorized'});
-    const archive='admin_reset_20261214_2200';
-    const tables=['leads','events','messages','gateway_profiles','orders','refunds','traffic_spend','chargebacks','wificode_member_accounts','wificode_member_sessions','wificode_member_links','wificode_member_content','wificode_member_requests'];
-    await run(`CREATE SCHEMA IF NOT EXISTS ${archive}`);
-    for(const table of tables)await run(`CREATE TABLE IF NOT EXISTS ${archive}.${table} AS TABLE public.${table}`);
-    const before=await one(`SELECT (SELECT COUNT(*) FROM leads)::int leads,(SELECT COUNT(*) FROM orders)::int orders,(SELECT COUNT(*) FROM events)::int events`);
-    await run(`TRUNCATE TABLE leads,traffic_spend RESTART IDENTITY CASCADE`);
-    const after=await one(`SELECT (SELECT COUNT(*) FROM leads)::int leads,(SELECT COUNT(*) FROM orders)::int orders,(SELECT COUNT(*) FROM events)::int events`);
-    return json(res,200,{ok:true,archive,before,after});
-  }
   if(req.method==='POST'&&url.pathname==='/api/internal/cashtap-authorize'){
     const expected=`Bearer ${process.env.CASHTAP_GATEWAY_SECRET||''}`;
     if(!process.env.CASHTAP_GATEWAY_SECRET||!secureEqual(req.headers.authorization||'',expected))return json(res,401,{error:'Unauthorized'});
