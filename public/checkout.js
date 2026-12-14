@@ -13,19 +13,13 @@ async function completeCommas(transactionId){
 }
 async function resumePending(){const transactionId=localStorage.getItem('wificode_pending_commas_transaction');if(!transactionId)return;submitting=true;$('submit').disabled=true;$('submit').textContent='Restoring your approved order…';try{await completeCommas(transactionId)}catch(e){error(e.message)}}
 async function mountCommas(){
-  $('legacyCardFields').hidden=true;$('commasCardFields').hidden=false;
-  ['cardName','cardNumber','expMonth','expYear','cardCode'].forEach(id=>{$(id).required=false;$(id).disabled=true});
-  $('paymentConsentText').textContent='I authorize this one-time charge and securely storing my payment method with Commas for optional one-click upgrades I choose on subsequent pages.';
-  $('paymentFinePrint').textContent='Your card details are sent directly to Commas and are never stored on this site.';
-  $('submit').disabled=true;$('submit').textContent='Loading secure payment form…';
-  commasCheckout=PaymentCheckout.create({creatorId:config.creatorId,productId:config.productId,checkoutSessionSecret:config.checkoutSessionSecret,environment:'production',collectPhone:true,showSubmitButton:false,containerOptions:{width:'100%',height:'390px'},theme:{theme:'light',accent_color:'#25a64a',show_product_info:false,show_coupon_row:false,show_headings:false,show_powered_by:false,prefill:{email:'checkout@impact-edge-marketing.com',first_name:'Pending',last_name:'Customer',phone:'+15555550100'},fields:{email:{hide:true},first_name:{hide:true},last_name:{hide:true},phone:{hide:true},address:{hide:true}}}});
+  $('paymentForm').innerHTML='<h2>Contact and billing information</h2><div id="error" role="alert"></div><div id="commasCheckout" style="width:100%;min-height:820px"></div><p class="fine">Your card details are encrypted and processed securely by Commas and are never stored on this site.</p>';
+  commasCheckout=PaymentCheckout.create({creatorId:config.creatorId,productId:config.productId,checkoutSessionSecret:config.checkoutSessionSecret,environment:'production',collectPhone:true,containerOptions:{width:'100%',height:'820px'},theme:{theme:'light',accent_color:'#25a64a',show_product_info:false,show_coupon_row:false,product_layout:'right'}});
   commasCheckout.attachToElement($('commasCheckout'));
-  commasCheckout.on('form:ready',()=>{commasReady=true;$('submit').disabled=false;$('submit').innerHTML=buttonLabel()});
-  commasCheckout.on('form:submitting',()=>{submitting=true;$('submit').disabled=true;$('submit').textContent='Securely processing…'});
-  commasCheckout.on('checkout:success',async data=>{try{await completeCommas(data?.transactionId||data?.transaction_id)}catch(e){error(e.message)}});
-  commasCheckout.on('checkout:error',e=>error(e?.message||e?.data?.errorMessage||'Checkout could not load.'));
-  commasCheckout.on('form:submission_error',e=>error(e?.data?.errorMessage||e?.message||'Payment could not be completed.'));
-  await commasCheckout.init();await resumePending();
+  commasCheckout.on('checkout:success',async data=>{try{await completeCommas(data?.transactionId||data?.transaction_id)}catch(e){$('error').textContent=e.message}});
+  commasCheckout.on('checkout:error',e=>{$('error').textContent=e?.message||e?.data?.errorMessage||'Checkout could not load.'});
+  commasCheckout.on('form:submission_error',e=>{$('error').textContent=e?.data?.errorMessage||e?.message||'Payment could not be completed.'});
+  await commasCheckout.init();
 }
 fetch(`/api/checkout/config?product=${encodeURIComponent(productId)}`).then(r=>r.json().then(d=>{if(!r.ok)throw Error(d.error);return d})).then(async data=>{config=data;$('productName').textContent=data.product.name;$('productPrice').textContent=data.product.formatted;$('submit').querySelector('span').textContent=data.product.formatted;if(data.gateway==='commas')await mountCommas()}).catch(e=>error(e.message));
 $('cardNumber').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim());
