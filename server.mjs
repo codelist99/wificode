@@ -11,7 +11,7 @@ import { chargeOpaque, chargeProfile, refundOrVoid, getTransactionDetails, getRe
 import { chargebackOccurredAt, getAllChargebacks } from './lib/zen-dashboard.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url)),port=Number(process.env.PORT||4173),now=()=>new Date().toISOString();
-const commasBase='https://www.fanbasis.com/public-api',commasCreator='impact-edge-llc',commasFrontProduct='3WpOA';
+const commasBase='https://www.fanbasis.com/public-api',commasCreator='impact-edge-llc',commasFrontProduct='6ZvVR';
 async function commasRequest(path,{method='GET',body:payload,idempotencyKey}={}){
   const attempts=method==='GET'&&path.startsWith('/transactions/')?12:1;
   let lastError;
@@ -125,6 +125,9 @@ const fdidRoute=pathname=>pathname==='/checkout'||/^\/oto[1-7](?:\/|\/index\.htm
 
 function syncOfferPricing(pathname,html){
   html=html.replaceAll('wificode@neoai.freshdesk.com','support@impact-edge-marketing.com');
+  if(/^\/oto1(?:\/|\/index\.html)?$/.test(pathname))html=html
+    .replaceAll('Regular Price: <s>$297</s> → Today Only $197 ($100 OFF!)','Regular Price: <s>$497</s> → Today Only $297 ($200 OFF!)')
+    .replaceAll('Usual Price <s>$197</s> - Now Only $97','Usual Price <s>$297</s> - Now Only $147');
   if(fdidRoute(pathname)&&!html.includes('/assets/fdid.js'))html=html.replace(/<\/head>/i,'<script defer src="/assets/fdid.js"></script></head>');
   if(pathname==='/member.html')html=html.replace('</body>','<script src="/assets/member-activity.js"></script></body>');
   if(/^\/thankyou(?:\/|\/index\.html)?$/.test(pathname)){
