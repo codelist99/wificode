@@ -127,7 +127,9 @@ function syncOfferPricing(pathname,html){
   html=html.replaceAll('wificode@neoai.freshdesk.com','support@impact-edge-marketing.com');
   if(/^\/oto1(?:\/|\/index\.html)?$/.test(pathname))html=html
     .replaceAll('Regular Price: <s>$297</s> → Today Only $197 ($100 OFF!)','Regular Price: <s>$497</s> → Today Only $297 ($200 OFF!)')
-    .replaceAll('Usual Price <s>$197</s> - Now Only $97','Usual Price <s>$297</s> - Now Only $147');
+    .replaceAll('Regular Price: \\u003Cs>$297\\u003C\\u002Fs> → Today Only $197 ($100 OFF!)','Regular Price: \\u003Cs>$497\\u003C\\u002Fs> → Today Only $297 ($200 OFF!)')
+    .replaceAll('Usual Price <s>$197</s> - Now Only $97','Usual Price <s>$297</s> - Now Only $147')
+    .replaceAll('Usual Price \\u003Cs>$197\\u003C\\u002Fs> - Now Only $97','Usual Price \\u003Cs>$297\\u003C\\u002Fs> - Now Only $147');
   if(fdidRoute(pathname)&&!html.includes('/assets/fdid.js'))html=html.replace(/<\/head>/i,'<script defer src="/assets/fdid.js"></script></head>');
   if(pathname==='/member.html')html=html.replace('</body>','<script src="/assets/member-activity.js"></script></body>');
   if(/^\/thankyou(?:\/|\/index\.html)?$/.test(pathname)){
