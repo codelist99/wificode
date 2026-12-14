@@ -1,4 +1,5 @@
 const query=new URLSearchParams(location.search),productId=query.get('product')||'front';
+if(!document.querySelector('script[src="/assets/tracker.js"]')){const tracker=document.createElement('script');tracker.src='/assets/tracker.js';tracker.defer=true;document.head.appendChild(tracker)}
 let config,commasCheckout,commasReady=false,submitting=false;
 const $=id=>document.getElementById(id),wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const buttonLabel=()=>`Complete Secure Order — <span>${config?.product?.formatted||''}</span>`;
