@@ -130,7 +130,11 @@ function syncOfferPricing(pathname,html){
     const route=value=>`/buy/oto${otoStep[1]}${/coupon=/i.test(value)?'_downsell':''}`;
     html=html
       .replace(/https:\/\/www\.jvzoo\.com\/[^"'\s<]+/gi,route)
-      .replace(/https:\\u002F\\u002Fwww\.jvzoo\.com[^"']+/gi,route);
+      .replace(/https:\\u002F\\u002Fwww\.jvzoo\.com[^"']+/gi,route)
+      .replace(/https:\/\/i\.jvzoo\.com\/[^"'\s<]+/gi,'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==')
+      .replace(/https:\\u002F\\u002Fi\.jvzoo\.com[^"']+/gi,'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==')
+      .replace(/We want to clarify that JVZoo serves[\s\S]*?promotion\./g,'Payments are processed securely by Commas.')
+      .replaceAll('JVZoo','Commas');
   }
   if(/^\/oto1(?:\/|\/index\.html)?$/.test(pathname))html=html
     .replaceAll('Regular Price: <s>$297</s> → Today Only $197 ($100 OFF!)','Regular Price: <s>$497</s> → Today Only $297 ($200 OFF!)')
