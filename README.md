@@ -28,6 +28,7 @@ The Vercel project must contain the applicable variables below. This list contai
 - Application security: `SESSION_SECRET`, `CRON_SECRET`, and `WEBHOOK_SECRET`
 - Authorize.Net: `AUTHORIZE_NET_ENV`, `AUTHORIZE_NET_API_LOGIN_ID`, `AUTHORIZE_NET_TRANSACTION_KEY`, and `AUTHORIZE_NET_PUBLIC_CLIENT_KEY`
 - Fraud Deflect: `FD_CLIENT_ID` (loaded on checkout, OTO1–OTO7, downsells, and thank-you)
+- Internal CashTap gateway: `CASHTAP_GATEWAY_SECRET` authorizes CashTap token/profile operations while keeping the Authorize.Net transaction key inside this project.
 - Reporting and messaging, when enabled: Zen Dashboard, Resend, Twilio, and Cal.com variables used by the application
 
 ## Stored data
