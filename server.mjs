@@ -11,7 +11,7 @@ import { chargeOpaque, chargeProfile, refundOrVoid, getTransactionDetails, getRe
 import { chargebackOccurredAt, getAllChargebacks } from './lib/zen-dashboard.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url)),port=Number(process.env.PORT||4173),now=()=>new Date().toISOString();
-const commasBase='https://www.fanbasis.com/public-api',commasCreator='impact-edge-llc',commasFrontProduct='6ZvVR';
+const commasBase='https://www.fanbasis.com/public-api',commasCreator='impact-edge-llc',commasFrontProduct='6Zv0z';
 async function commasRequest(path,{method='GET',body:payload,idempotencyKey}={}){
   const attempts=method==='GET'&&path.startsWith('/transactions/')?12:1;
   let lastError;
