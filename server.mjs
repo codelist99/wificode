@@ -136,6 +136,8 @@ function syncOfferPricing(pathname,html){
       .replace(/https:\\u002F\\u002Fi\.jvzoo\.com[^"']+/gi,'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==')
       .replace(/We want to clarify that JVZoo serves[\s\S]*?promotion\./g,'Payments are processed securely by Commas.')
       .replaceAll('JVZoo','Commas');
+    const oneClick='<script>(function(){var busy=false;document.addEventListener("click",async function(event){var link=event.target.closest&&event.target.closest("a[href^=\\"/buy/\\"]");if(!link)return;event.preventDefault();if(busy)return;busy=true;var original=link.style.pointerEvents;link.style.pointerEvents="none";try{var product=new URL(link.href,location.href).pathname.split("/").pop();var response=await fetch("/api/purchase",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({product:product})});var result=await response.json();if(!response.ok)throw Error(result.error||"The upgrade could not be completed.");location.assign(result.next)}catch(error){busy=false;link.style.pointerEvents=original;alert(error.message)}})})();</script>';
+    html=html.replace(/<\/body>/i,oneClick+'</body>');
   }
   if(/^\/oto1(?:\/|\/index\.html)?$/.test(pathname))html=html
     .replaceAll('Regular Price: <s>$297</s> → Today Only $197 ($100 OFF!)','Regular Price: <s>$497</s> → Today Only $297 ($200 OFF!)')
