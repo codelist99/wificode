@@ -21,6 +21,7 @@ async function mountCommas(){
   commasCheckout.on('checkout:error',e=>{$('error').textContent=e?.message||e?.data?.errorMessage||'Checkout could not load.'});
   commasCheckout.on('form:submission_error',e=>{$('error').textContent=e?.data?.errorMessage||e?.message||'Payment could not be completed.'});
   await commasCheckout.init();
+  commasReady=true;
 }
 fetch(`/api/checkout/config?product=${encodeURIComponent(productId)}`).then(r=>r.json().then(d=>{if(!r.ok)throw Error(d.error);return d})).then(async data=>{config=data;$('productName').textContent=data.product.name;$('productPrice').textContent=data.product.formatted;$('submit').querySelector('span').textContent=data.product.formatted;if(data.gateway==='commas')await mountCommas()}).catch(e=>error(e.message));
 $('cardNumber').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim());
