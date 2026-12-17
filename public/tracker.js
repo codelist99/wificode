@@ -83,18 +83,40 @@
     send('/api/leads', { ...data, email, phone, email_consent:Boolean(data.email_consent || form.querySelector('[name*=email_consent]:checked')),
       sms_consent:Boolean(data.sms_consent || form.querySelector('[name*=sms_consent]:checked')), landing_page:location.pathname, ...attribution });
   }, true);
+  const isCheckoutDestination = value => /\/buy\//i.test(String(value || '')) || /jvzoo\.com\/b\//i.test(String(value || ''));
+  const nativeOpen = window.open.bind(window);
+  window.open = (url, ...args) => {
+    if (!isCheckoutDestination(url)) return nativeOpen(url, ...args);
+    send('/api/events', { type:'checkout_click', page:location.pathname, product_id:String(url), ...context });
+    const oto = location.pathname.match(/^\/oto([1-7])\/?$/);
+    if (!oto) {
+      location.href = '/checkout?product=front';
+      return null;
+    }
+    const target = new URL(String(url), location.href);
+    const discounted = /_downsell(?:\/)?$/i.test(target.pathname) || target.searchParams.has('coupon');
+    const product = `oto${oto[1]}${discounted ? '_downsell' : ''}`;
+    fetch('/api/purchase', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({product}) })
+      .then(async response => { const data=await response.json(); if(!response.ok)throw Error(data.error||'Purchase failed'); location.href=data.next; })
+      .catch(error => alert(error.message));
+    return null;
+  };
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href*="/buy/"]');
+    const link = event.composedPath().find(node => node?.tagName === 'A' && isCheckoutDestination(node.href)) || event.target.closest?.('a[href]');
+    if (link && !isCheckoutDestination(link.href)) return;
     if (!link) return;
     send('/api/events', { type:'checkout_click', page:location.pathname, product_id:link.href, ...context });
     const oto = location.pathname.match(/^\/oto([1-7])\/?$/);
     if (!oto) {
       event.preventDefault();
+      event.stopImmediatePropagation();
       location.href = '/checkout?product=front';
       return;
     }
     event.preventDefault();
-    const discounted = new URL(link.href, location.href).searchParams.has('coupon');
+    event.stopImmediatePropagation();
+    const target = new URL(link.href, location.href);
+    const discounted = /_downsell(?:\/)?$/i.test(target.pathname) || target.searchParams.has('coupon');
     const product = `oto${oto[1]}${discounted ? '_downsell' : ''}`;
     const label = link.textContent;
     link.style.pointerEvents = 'none';
